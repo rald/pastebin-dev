@@ -1,5 +1,8 @@
 #!/usr/bin/bash
 
+# Display errors and halt at the first error
+set -e
+
 host="fria@chainless.shells.chat"
 file="$1"
 
