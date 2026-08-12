@@ -16,7 +16,7 @@ fi
 oldhex=$(ssh "$host" "cat /home/fria/projects/www/uploads/id")
 newhex=$(printf "%04x" $((0x$oldhex + 1)))
 
-scp "$file" "$host:/home/fria/projects/www/uploads/$oldhex$ext"
+scp -q "$file" "$host:/home/fria/projects/www/uploads/$oldhex$ext"
 ssh "$host" "echo '$newhex' > /home/fria/projects/www/uploads/id"
 
 echo "http://pantasya.mooo.com:14344/uploads/$oldhex$ext"
