@@ -3,7 +3,9 @@
 # Display errors and halt at the first error
 set -e
 
-host="fria@chainless.shells.chat"
+host='fria@chainless.shells.chat'
+home='/home/fria/projects/www/uploads'
+url='http://pantasya.mooo.com:14344/uploads'
 file="$1"
 
 # Check if the filename contains a dot and doesn't start with a dot (handling extension safely)
@@ -13,10 +15,10 @@ else
     ext=""
 fi
 
-oldhex=$(ssh "$host" "cat /home/fria/projects/www/uploads/id")
+oldhex=$(ssh "$host" "cat $home/id")
 newhex=$(printf "%04x" $((0x$oldhex + 1)))
 
-scp -q "$file" "$host:/home/fria/projects/www/uploads/$oldhex$ext"
-ssh "$host" "chmod 644 /home/fria/projects/www/uploads/$oldhex$ext && echo '$newhex' > /home/fria/projects/www/uploads/id"
+scp -q "$file" "$host:$home/$oldhex$ext"
+ssh "$host" "chmod 644 $home/$oldhex$ext && echo '$newhex' > $home/id"
 
-echo "http://pantasya.mooo.com:14344/uploads/$oldhex$ext"
+echo "$url/$oldhex$ext"
